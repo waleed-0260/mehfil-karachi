@@ -1,26 +1,237 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-emerald: var(--emerald);
+  --color-burgundy: var(--burgundy);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root,
+.dark {
+  /* Royal Mehfil palette */
+  --gold: #c9a24b;
+  --gold-soft: #e4c876;
+  --emerald: #0f4c3a;
+  --burgundy: #5c1a2b;
+  --ivory: #f3ecdd;
+
+  --background: #14100d;
+  --foreground: var(--ivory);
+  --card: #1c1712;
+  --card-foreground: var(--ivory);
+  --popover: #1c1712;
+  --popover-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: #1a1509;
+  --secondary: var(--emerald);
+  --secondary-foreground: var(--ivory);
+  --muted: #241d16;
+  --muted-foreground: #b9ac95;
+  --accent: var(--burgundy);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: color-mix(in oklab, var(--gold) 22%, transparent);
+  --input: color-mix(in oklab, var(--gold) 16%, transparent);
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--emerald);
+  --chart-3: var(--burgundy);
+  --chart-4: var(--gold-soft);
+  --chart-5: var(--ivory);
+  --radius: 0.5rem;
+  --sidebar: #1c1712;
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: #1a1509;
+  --sidebar-accent: var(--emerald);
+  --sidebar-accent-foreground: var(--ivory);
+  --sidebar-border: color-mix(in oklab, var(--gold) 22%, transparent);
+  --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+    letter-spacing: 0.01em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Jaali lattice line-work — CSS geometric pattern, no SVG assets */
+  .jaali-pattern {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--gold) 35%, transparent) 0,
+        color-mix(in oklab, var(--gold) 35%, transparent) 1px,
+        transparent 1px,
+        transparent 18px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in oklab, var(--gold) 35%, transparent) 0,
+        color-mix(in oklab, var(--gold) 35%, transparent) 1px,
+        transparent 1px,
+        transparent 18px
+      );
+  }
+
+  .jaali-divider {
+    position: relative;
+    height: 2rem;
+    background-image: repeating-linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--gold) 55%, transparent) 0,
+        color-mix(in oklab, var(--gold) 55%, transparent) 1.5px,
+        transparent 1.5px,
+        transparent 14px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in oklab, var(--gold) 55%, transparent) 0,
+        color-mix(in oklab, var(--gold) 55%, transparent) 1.5px,
+        transparent 1.5px,
+        transparent 14px
+      );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 40%,
+      black 60%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 40%,
+      black 60%,
+      transparent
+    );
+  }
+
+  .gold-glow {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--gold) 30%, transparent),
+      0 8px 30px -8px color-mix(in oklab, var(--gold) 45%, transparent);
+  }
+
+  .gold-glow-hover {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .gold-glow-hover:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--gold) 50%, transparent),
+      0 14px 40px -10px color-mix(in oklab, var(--gold) 65%, transparent);
+    transform: translateY(-4px);
+  }
+
+  .text-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      var(--gold) 30%,
+      var(--gold-soft) 45%,
+      #fff7e0 50%,
+      var(--gold-soft) 55%,
+      var(--gold) 70%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-sweep 6s ease-in-out infinite;
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      color-mix(in oklab, white 55%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    transition: background-position 0.9s ease;
+    pointer-events: none;
+  }
+  .btn-shimmer:hover::after {
+    background-position: -50% 0;
+  }
+
+  @keyframes shimmer-sweep {
+    0% {
+      background-position: 200% 0;
+    }
+    50% {
+      background-position: 0% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
 }
